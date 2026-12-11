@@ -102,30 +102,16 @@ To hide loading spinner
 ## FAQ  
 [\[Back to Top\]](#table-of-contents)
 
-1. I have installed hugo-embed-pdf in my website locally by cloning the repository and copying the files, but it does not work?  
-A. hugo-embed-pdf uses pdf.js from mozilla. Pdf.js is now being served using a CDN.  
-If you would like to use a local copy of PDf.js then you can make the following changes to the `embed-pdf.html` file.
-- Change the script tag at the top of the file from
-```js
-<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.4.120/build/pdf.min.js" integrity="sha256-UZQVSEoMbJ82/3uFjt4mYOTVVHIImtkp7u3L6LMH6/Y=" crossorigin="anonymous"></script>
+1. How do I use my own copy of PDF.js instead of the CDN?  
+A. By default, PDF.js is loaded from [unpkg](https://unpkg.com/). To serve it yourself, copy `pdf.mjs` and `pdf.worker.mjs` from the `build` folder of the [pdfjs-dist](https://www.npmjs.com/package/pdfjs-dist) package into your site, for example into `static/js/pdfjs/`. Then add their URLs to your `config.toml`:
+
+```
+[params.pdfjs]
+Src = "https://example.com/js/pdfjs/pdf.mjs"
+WorkerSrc = "https://example.com/js/pdfjs/pdf.worker.mjs"
 ```
 
-**to**  
-
-```js
-<script type="text/javascript" src='{{"/js/pdf-js/build/pdf.js" | relURL}}'></script>
-```
-- Change the path to the `pdf.worker.js` file at line number 124 from  
-
-```js
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.4.120/build/pdf.worker.min.js';
-```
-
-**to**  
-
-```js
-pdfjsLib.GlobalWorkerOptions.workerSrc = "{{.Site.BaseURL}}" + 'js/pdf-js/build/pdf.worker.js';
-```
+Use full URLs, including your own domain. A path such as `/js/pdfjs/pdf.mjs` makes the Hugo build fail. Both files must come from the same PDF.js version.
 
 ## Support  
 [\[Back to Top\]](#table-of-contents)
