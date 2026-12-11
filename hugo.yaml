@@ -12,5 +12,5 @@ module:
 
 params:
   pdfjs:
-    Src: "https://unpkg.com/pdfjs-dist@6.1.200/build/pdf.mjs"
-    WorkerSrc: "https://unpkg.com/pdfjs-dist@6.1.200/build/pdf.worker.mjs"
+    Src: "https://unpkg.com/pdfjs-dist@6.5.438/build/pdf.mjs"
+    WorkerSrc: "https://unpkg.com/pdfjs-dist@6.5.438/build/pdf.worker.mjs"
