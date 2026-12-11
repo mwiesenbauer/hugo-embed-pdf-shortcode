@@ -46,7 +46,7 @@ enableInlineShortcodes = true
 1. Add this shortcode as a Git submodule
 
 ```shell
-git submodule add  https://github.com/anvithks/hugo-embed-pdf-shortcode.git themes/hugo-embed-pdf-shortcode
+git submodule add https://github.com/mwiesenbauer/hugo-embed-pdf-shortcode.git themes/hugo-embed-pdf-shortcode
 ```
 
 2. Edit `config.toml` as follows
